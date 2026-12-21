@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 150 150">
+  <!-- 岩霖金色丝绸纹理：分形噪声 → 等高起伏 → 漫反射光照。浏览器现场生成，无位图 -->
+  <filter id="k" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".016 .03" numOctaves="1" seed="9"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -.25"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 .5 1 .5 0 .5 1 .5 0"/></feComponentTransfer>
+    <feGaussianBlur stdDeviation="1.2"/>
+    <feDiffuseLighting surfaceScale="10" diffuseConstant="1.05" lighting-color="#fff"><feDistantLight azimuth="225" elevation="38"/></feDiffuseLighting>
+  </filter>
+  <rect width="150" height="150" filter="url(#k)" transform="rotate(-35 75 75)"/>
+</svg>

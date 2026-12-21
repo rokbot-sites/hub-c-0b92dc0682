@@ -75,16 +75,31 @@ h1{font-size:clamp(34px,3.7vw,50px);line-height:1.14;letter-spacing:-.025em;font
 .tel a{text-decoration:none;font-weight:600;color:var(--ink)}
 
 .stage{position:relative;height:520px}
-.orb{position:absolute;left:50%;top:46%;width:400px;height:400px;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle at 34% 30%,#FFF6E3 0%,#FCE2B2 22%,#F4BE6A 48%,#E6A23C 66%,#C9822A 84%,#A86A1E 100%);
-  box-shadow:inset -30px -40px 80px rgba(120,70,10,.28),inset 20px 24px 60px rgba(255,255,255,.55),0 40px 90px -30px rgba(201,130,42,.55)}
-.orb::after{content:"";position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(circle,rgba(230,162,60,.16),transparent 64%);z-index:-1}
+/* 首屏丝绸球：渐变 + 现场生成的丝绸纹理（assets/silk.svg，SVG 噪声滤镜）+ 高光，三层叠加 */
+.orb-move{--d:400px;position:absolute;left:50%;top:46%;width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);transform:translate(var(--x,0px),var(--y,0px)) scale(var(--sc,1));opacity:var(--o,1);will-change:transform,opacity;z-index:1}
+.orb-breathe{position:relative;width:100%;height:100%;animation:breathe 5.5s ease-in-out infinite}
+.orb-breathe::before{content:"";position:absolute;inset:-70px;border-radius:50%;background:radial-gradient(circle,rgba(230,162,60,.2),transparent 62%);z-index:-1}
+.orb{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 32% 28%,#FFF3D6 0%,#F9D493 24%,#F0B655 46%,#E6A23C 64%,#C98A2E 84%,#A96D1F 100%);
+  box-shadow:0 40px 90px -30px rgba(201,130,42,.55)}
+.orb .silk{position:absolute;left:-25%;top:-25%;width:150%;height:150%;max-width:none;mix-blend-mode:soft-light;opacity:.72;animation:swirl 140s linear infinite}
+.orb .hl{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.78),rgba(255,255,255,0) 40%),
+    linear-gradient(225deg,rgba(255,226,160,.55),rgba(255,226,160,0) 38%),
+    radial-gradient(circle,rgba(255,249,239,0) 64%,rgba(255,249,239,0) 80%,rgba(255,249,239,.55) 100%);
+  box-shadow:inset -26px -36px 70px rgba(120,70,10,.22)}
+@keyframes breathe{50%{transform:scale(.966)}}
+@keyframes swirl{to{transform:rotate(360deg)}}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.stage .note{animation:floaty 6s ease-in-out infinite}
+.stage .note.n2{animation-delay:-3s}
+.stage.off *,.stage.off{animation-play-state:paused!important}
 .ring{position:absolute;left:50%;top:46%;border:1px solid rgba(154,100,20,.22);border-radius:50%;transform:translate(-50%,-50%)}
 .ring.a{width:500px;height:470px;transform:translate(-50%,-50%) rotate(-12deg)}
 .ring.b{width:560px;height:430px;transform:translate(-50%,-50%) rotate(18deg);border-color:rgba(154,100,20,.12)}
-.crew{position:absolute;left:50%;top:46%;transform:translate(-50%,-34%);display:flex;align-items:flex-end;gap:6px}
+.crew{position:absolute;left:50%;top:50%;transform:translate(-50%,-34%);z-index:2;display:flex;align-items:flex-end;gap:6px}
 .crew .pxbot{filter:drop-shadow(0 6px 0 rgba(120,70,10,.18))}
-.note{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow);padding:13px 16px;font-size:13.5px;line-height:1.55;display:flex;gap:12px;align-items:flex-start;max-width:255px}
+.note{position:absolute;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow);padding:13px 16px;font-size:13.5px;line-height:1.55;display:flex;gap:12px;align-items:flex-start;max-width:255px}
 .note svg{width:20px;height:20px;flex:none;margin-top:1px}
 .note b{display:block;font-weight:600}
 .note.n1{left:0;top:40px}
@@ -338,7 +353,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
   .hero .wrap,.head,.dirs,.where,.team{grid-template-columns:1fr}
   .head{gap:16px;margin-bottom:40px}
   .stage{height:460px}
-  .orb{width:300px;height:300px}
+  .orb-move{--d:300px}
   .ring.a{width:380px;height:360px}.ring.b{width:420px;height:330px}
   .note.n1{top:10px}.note.n2{top:330px}
   .sec{padding:80px 0}
@@ -353,7 +368,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
   h1{font-size:29px;letter-spacing:-.03em}
   .ready{gap:12px 18px;font-size:13px}
   .stage{height:420px}
-  .orb{width:250px;height:250px}
+  .orb-move{--d:250px}
   .crew .pxbot{--s:2!important}
   .note{max-width:210px;font-size:12.5px}
   .note.n2{top:318px}
@@ -439,10 +454,12 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
       <div class="cta-wide"><a class="btn btn-line" href="#jobs">去岗位库挑岗位<svg><use href="#i-arrow"/></svg></a></div>
       <p class="tel">电话 <a href="tel:13926516196">139 2651 6196</a>（宋先生），周一至周五 9:00–18:00</p>
     </div>
-    <div class="stage" aria-hidden="true">
+    <div class="stage" id="stage" aria-hidden="true">
       <div class="ring a"></div><div class="ring b"></div>
-      <div class="orb"></div>
-      <div class="crew"><i data-bot="research" data-s="3.2"></i><i data-bot="mail" data-s="4"></i><i data-bot="me" data-s="3.2"></i></div>
+      <div class="orb-move" id="orbMove">
+        <div class="orb-breathe"><div class="orb"><img class="silk" src="assets/silk.svg" alt=""><i class="hl"></i></div></div>
+        <div class="crew"><i data-bot="research" data-s="3.2"></i><i data-bot="mail" data-s="4"></i><i data-bot="me" data-s="3.2"></i></div>
+      </div>
       <div class="note n1"><svg><use href="#i-shield"/></svg><span><b>对外发出的，都先经你确认。</b>邮件、图纸、上线的网站</span></div>
       <div class="note n2"><svg><use href="#i-db"/></svg><span><b>资料放在哪里，你来选。</b>你公司的电脑，或我们的服务器</span></div>
       <p class="made">市场研究、邮件营销、机械设计工程师，都是 <b>岩霖的 AI 岗位</b></p>
@@ -842,6 +859,27 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
     c._h = 1; p.classList.remove('hop'); void p.offsetWidth; p.classList.add('hop');
     setTimeout(function(){ c._h = 0; }, 500);
   });
+
+
+  // 首屏丝绸球：滚出首屏时缩小、移开、淡出（只在宽屏；减少动效时不做）；首屏不在画面里时暂停动画
+  var stage = document.getElementById('stage'), om = document.getElementById('orbMove'), hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ stage.classList.toggle('off', !es[0].isIntersecting); }).observe(stage);
+  if (!REDUCE){
+    var wide = matchMedia('(min-width: 901px)'), raf = 0;
+    var lerp = function(a, b, t){ return a + (b - a) * Math.min(1, Math.max(0, t)); };
+    var upd = function(){
+      raf = 0;
+      if (!wide.matches){ om.style.cssText = ''; return; }
+      var r = hero.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / r.height));
+      om.style.setProperty('--sc', lerp(1, .25, p / .85).toFixed(3));
+      om.style.setProperty('--y', lerp(0, 240, p / .85).toFixed(1) + 'px');
+      om.style.setProperty('--x', lerp(0, -120, p / .85).toFixed(1) + 'px');
+      om.style.setProperty('--o', (p < .6 ? 1 : lerp(1, 0, (p - .6) / .3)).toFixed(3));
+    };
+    addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(upd); }, {passive:true});
+    wide.addEventListener && wide.addEventListener('change', upd);
+    upd();
+  }
 
   // 菜单
   var mb = document.getElementById('menuBtn'), nav = document.getElementById('nav');
