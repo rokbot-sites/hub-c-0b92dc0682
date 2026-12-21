@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岩霖科技｜你懂业务，我们帮你把 AI 工具用好</title>
+<meta name="description" content="软件开发、机械设计和市场营销的 AI 团队与 AI 岗位已提前备好。先免费试用，合适就继续使用；对外发出的工作产出都先经你确认。">
+<meta property="og:title" content="岩霖科技｜你懂业务，我们帮你把 AI 工具用好">
+<meta property="og:image" content="og-image.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 141 214'%3E%3Cg fill='%23201A16'%3E%3Cpolygon points='0,0 141,0 0,123'/%3E%3Cpolygon points='141,41 141,214 39.5,127.5'/%3E%3Cpolygon points='0,138 43,176.5 0,214'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* 岩霖官网 v21：open.bot 版式 × 岩霖品牌规范（墨 #201A16、金 #E6A23C、深金 #9A6414、思源黑体） */
+:root{
+  --ink:#201A16; --ink-2:#4A433D; --muted:#6B645D; --quiet:#9A938B;
+  --paper:#FAFAF8; --soft:#F3F2EE; --card:#FFFFFF; --line:#E7E4DE; --line-2:#D9D5CD;
+  --gold:#E6A23C; --gold-d:#9A6414; --gold-l:#FBEBD0; --cream:#FFF9EF;
+  --ok:#2F7A4F; --no:#B5483C;
+  --r-s:8px; --r-m:12px; --r-l:16px;
+  --shadow:0 1px 2px rgba(32,26,22,.05),0 8px 24px -12px rgba(32,26,22,.14);
+  --font:"Noto Sans SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --w:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+main{overflow-x:clip}
+:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:var(--r-s);font-size:15px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#3a312a}
+.btn-line{background:var(--card);color:var(--ink);border-color:var(--line-2)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-sm{height:38px;padding:0 16px;font-size:14px}
+.tlink{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tlink:hover{color:var(--gold-d)}
+
+/* 页头 */
+.top{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;height:68px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;letter-spacing:.02em}
+.logo svg{width:17px;height:26px;color:var(--ink)}
+.logo small{display:block;font-size:11px;font-weight:400;color:var(--quiet);letter-spacing:0;line-height:1;margin-top:3px}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:14.5px}
+.nav a{text-decoration:none;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+.top-cta{display:flex;gap:10px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line-2);border-radius:var(--r-s);height:38px;width:42px;cursor:pointer}
+.menu-btn span{display:block;width:16px;height:1.5px;background:var(--ink);margin:4px auto}
+
+/* 已备好条 */
+.ready{display:flex;justify-content:center;align-items:center;gap:26px;padding:22px 0 6px;font-size:14px;color:var(--ink-2);flex-wrap:wrap}
+.ready em{font-style:normal;color:var(--quiet)}
+.ready span{display:inline-flex;align-items:center;gap:7px}
+.ready svg{width:16px;height:16px;color:var(--ink)}
+
+/* 首屏 */
+.hero{padding:36px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+.count{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.count b{color:var(--ink);font-weight:700}
+.count i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-l)}
+h1{font-size:clamp(34px,3.7vw,50px);line-height:1.14;letter-spacing:-.025em;font-weight:700;margin:0 0 26px}
+.lead{font-size:17px;color:var(--ink-2);max-width:31em;margin:0 0 30px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.cta-wide{margin-top:12px;display:flex}
+.cta-wide .btn{min-width:0}
+.tel{margin-top:16px;font-size:13.5px;color:var(--muted)}
+.tel a{text-decoration:none;font-weight:600;color:var(--ink)}
+
+.stage{position:relative;height:520px}
+.orb{position:absolute;left:50%;top:46%;width:400px;height:400px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#FFF6E3 0%,#FCE2B2 22%,#F4BE6A 48%,#E6A23C 66%,#C9822A 84%,#A86A1E 100%);
+  box-shadow:inset -30px -40px 80px rgba(120,70,10,.28),inset 20px 24px 60px rgba(255,255,255,.55),0 40px 90px -30px rgba(201,130,42,.55)}
+.orb::after{content:"";position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(circle,rgba(230,162,60,.16),transparent 64%);z-index:-1}
+.ring{position:absolute;left:50%;top:46%;border:1px solid rgba(154,100,20,.22);border-radius:50%;transform:translate(-50%,-50%)}
+.ring.a{width:500px;height:470px;transform:translate(-50%,-50%) rotate(-12deg)}
+.ring.b{width:560px;height:430px;transform:translate(-50%,-50%) rotate(18deg);border-color:rgba(154,100,20,.12)}
+.crew{position:absolute;left:50%;top:46%;transform:translate(-50%,-34%);display:flex;align-items:flex-end;gap:6px}
+.crew .pxbot{filter:drop-shadow(0 6px 0 rgba(120,70,10,.18))}
+.note{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow);padding:13px 16px;font-size:13.5px;line-height:1.55;display:flex;gap:12px;align-items:flex-start;max-width:255px}
+.note svg{width:20px;height:20px;flex:none;margin-top:1px}
+.note b{display:block;font-weight:600}
+.note.n1{left:0;top:40px}
+.note.n2{right:-8px;top:372px}
+.note.n1 svg{color:var(--ok)}
+.made{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:13px;color:var(--muted)}
+.made b{color:var(--ink)}
+
+/* 通用段落头：左大标题，右说明 */
+.sec{padding:110px 0}
+.sec.soft{background:var(--soft)}
+.sec.white{background:#fff}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-bottom:56px}
+h2{font-size:clamp(32px,3.6vw,48px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:0}
+.head p{margin:6px 0 0;font-size:16.5px;color:var(--ink-2);max-width:27em}
+h3{font-size:17px;font-weight:700;margin:0 0 8px;letter-spacing:-.005em}
+.sub-p{color:var(--ink-2);margin:0}
+
+/* 演示窗 */
+.app{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:0 30px 80px -40px rgba(32,26,22,.35);display:grid;grid-template-columns:250px 1fr;height:560px;overflow:hidden}
+.side{background:#F7F6F3;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 12px}
+.dots{display:flex;gap:7px;margin:2px 4px 16px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#E5584F}
+.dots i:nth-child(2){background:#E9B03B}.dots i:nth-child(3){background:#5DBA4B}
+.ws{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;padding:0 4px 12px}
+.ws .mk{width:24px;height:24px;border-radius:6px;background:var(--ink);display:grid;place-items:center}
+.ws .mk svg{width:9px;height:14px;color:var(--gold)}
+.search{border:1px solid var(--line);background:#fff;border-radius:7px;height:32px;display:flex;align-items:center;gap:7px;padding:0 10px;color:var(--quiet);font-size:13px;margin-bottom:10px}
+.search svg{width:13px;height:13px}
+.convs{display:flex;flex-direction:column;gap:2px}
+.conv{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:7px 8px;border-radius:8px;border:0;background:none;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+.conv:hover{background:#EFEDE8}
+.conv.on{background:#E9E6DF}
+.conv .av{width:34px;height:34px;border-radius:50%;background:var(--cream);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.conv .av .pxbot{--s:1!important;transform:translateY(1px)}
+.conv b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.conv small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.conv time{font-size:11.5px;color:var(--quiet);align-self:start;margin-top:2px}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.side-foot a{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:7px;text-decoration:none;color:var(--ink-2)}
+.side-foot a:hover{background:#EFEDE8}
+.side-foot svg{width:15px;height:15px}
+.side-foot .me{display:flex;align-items:center;gap:9px;padding:7px 8px;color:var(--ink-2)}
+.side-foot .me i{width:22px;height:22px;border-radius:50%;background:var(--line);font-style:normal;font-size:11px;display:grid;place-items:center;color:var(--ink)}
+.main{display:flex;flex-direction:column;min-width:0}
+.mhead{height:52px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 18px;font-size:14px;font-weight:600}
+.mhead .tag{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.chat{flex:1;overflow:hidden;padding:26px 0;display:flex;flex-direction:column;gap:16px;align-items:center}
+.msgs{width:min(620px,92%);display:flex;flex-direction:column;gap:16px}
+.m{max-width:82%;font-size:14.5px;line-height:1.65;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.m.in{opacity:1;transform:none}
+.m.u{align-self:flex-end;background:var(--soft);border-radius:14px 14px 4px 14px;padding:10px 14px}
+.m.b{align-self:flex-start;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.m.b .who{width:28px;height:28px;border-radius:50%;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.m.b .who .pxbot{--s:.8!important}
+.m .card{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.m .card .k{font-size:12px;color:var(--gold-d);font-weight:700;margin-bottom:4px}
+.m .card .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:var(--paper);display:inline-flex;align-items:center;gap:6px}
+.chip.ok{color:var(--ok);border-color:#CFE5D7;background:#F1F8F3}
+.pill{font-size:12.5px;border-radius:6px;padding:5px 12px;border:1px solid var(--line-2);background:#fff;font-weight:600}
+.pill.d{background:var(--ink);color:#fff;border-color:var(--ink)}
+.typing{display:inline-flex;gap:4px;padding:8px 0}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--quiet);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.ask{margin:0 auto 20px;width:min(620px,92%);border:1px solid var(--line-2);border-radius:14px;height:52px;display:flex;align-items:center;gap:12px;padding:0 10px 0 16px;color:var(--quiet);font-size:14.5px;background:#fff}
+.ask .t{flex:1;color:var(--ink);white-space:nowrap;overflow:hidden}
+.ask .t:empty::before{content:"说出你的生意，或问一个问题";color:var(--quiet)}
+.ask .go{width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:#fff}
+.ask .go svg{width:14px;height:14px}
+.below{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:13px;color:var(--muted);gap:20px;flex-wrap:wrap}
+
+/* 三个方向 + 层叠图 */
+.dirs{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.dir{padding:0 0 30px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.dir:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.dir .chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+.dir .chips span{display:inline-flex;align-items:center;gap:6px}
+.dir .chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.dir .chips span.soon::before{background:transparent;border:1px solid var(--quiet)}
+.dir .chips span.soon{color:var(--quiet)}
+.dir .tlink{margin-top:14px;font-size:14px}
+.stack{position:relative;height:540px}
+.plates{position:absolute;left:0;top:0;width:58%;height:100%}
+.plate{position:absolute;left:50%;width:250px;height:250px;margin-left:-125px;transform:rotateX(58deg) rotateZ(-44deg);transform-style:preserve-3d;border-radius:12px;border:1px solid var(--line-2);background:#fff;box-shadow:-14px 14px 0 -1px #ECE9E3,-14px 14px 0 0 var(--line-2)}
+.plate .lb{position:absolute;inset:16px;border-radius:7px;border:1px dashed var(--line-2)}
+.plate.p1{top:-60px;background:linear-gradient(135deg,#fff 0%,#FFF6E6 100%)}
+.plate.p1 .lb{border:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(230,162,60,.08) 22px 23px),repeating-linear-gradient(0deg,transparent 0 22px,rgba(230,162,60,.08) 22px 23px)}
+.plate.p2{top:50px;background:var(--gold-l);border-color:#EBCB91;box-shadow:-14px 14px 0 -1px #F1D7A6,-14px 14px 0 0 #EBCB91}
+.plate.p3{top:160px}
+.plate.p4{top:270px;background:#F5F3EF}
+.plate.p4 .lb{background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(32,26,22,.05) 9px 10px)}
+.plate .bots{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;transform:rotateZ(44deg) rotateX(-58deg) translateY(-26px)}
+.legend{position:absolute;right:0;top:0;width:44%;height:100%}
+.lg{position:absolute;left:0;padding-left:18px;border-left:1px solid var(--line-2);font-size:13px;color:var(--muted);line-height:1.5}
+.lg::before{content:"";position:absolute;left:-60px;top:9px;width:60px;border-top:1px dashed var(--line-2)}
+.lg b{display:block;color:var(--ink);font-size:15px;font-weight:700;margin-bottom:2px}
+.lg.l1{top:20px}.lg.l2{top:132px}.lg.l3{top:244px}.lg.l4{top:356px}
+
+/* 深色段：岗位库 */
+.dark{background:var(--ink);color:#fff}
+.dark .head p{color:#CFC8BF}
+.dark h2{color:#fff}
+.grp{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 14px;font-size:15px;font-weight:700}
+.grp:first-of-type{margin-top:0}
+.grp small{font-weight:400;color:#A8A097;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12)}
+.cell{border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);padding:18px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:142px;text-decoration:none;color:inherit;transition:background .15s}
+.cell:hover{background:rgba(255,255,255,.04)}
+.cell .nm{font-size:13px;line-height:1.35}
+.cell .st{font-size:11.5px;color:var(--gold)}
+.cell.soon .st{color:#8C847B}
+.cell.soon .nm{color:#C9C2B9}
+.cell.empty{min-height:0}
+.dark .more{margin-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#CFC8BF;flex-wrap:wrap;gap:12px}
+.dark .tlink{color:#fff}
+.dark .tlink:hover{color:var(--gold)}
+.stats{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:64px;align-items:center;flex-wrap:wrap}
+.stats .lbl{font-size:13px;color:#A8A097;width:120px}
+.stat b{display:block;font-size:40px;font-weight:700;line-height:1.1;color:var(--gold);letter-spacing:-.02em}
+.stat span{font-size:13px;color:#CFC8BF}
+
+/* 对比表 */
+.cmp-wrap{overflow-x:auto}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;min-width:760px;font-size:14px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:18px 18px;border-bottom:1px solid var(--line)}
+.cmp thead th{border-bottom:0;padding-bottom:12px}
+.cmp thead th b{display:block;font-size:15px}
+.cmp thead th small{color:var(--muted);font-weight:400;font-size:12.5px}
+.cmp tbody th{font-weight:700;width:17%;color:var(--ink)}
+.cmp .us{background:#F1EFEA}
+.cmp thead .us{border-radius:12px 12px 0 0;padding-top:16px}
+.cmp tbody tr:last-child .us{border-radius:0 0 12px 12px}
+.cmp tbody tr:last-child td,.cmp tbody tr:last-child th{border-bottom:0}
+.v{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.v svg{width:16px;height:16px;margin-top:3px}
+.v b{display:block;font-weight:600}
+.v span{color:var(--muted)}
+.v.y svg{color:var(--ok)} .v.n svg{color:var(--no)} .v.h svg{color:var(--quiet)}
+.us-name{display:flex;align-items:center;gap:8px}
+.us-name svg{width:11px;height:17px}
+.cmp-foot{display:flex;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:12px}
+.legend-x{display:flex;gap:16px;font-size:12.5px;color:var(--muted);align-items:center}
+.legend-x span{display:inline-flex;gap:5px;align-items:center}
+.legend-x svg{width:13px;height:13px}
+
+/* 资料放哪里 */
+.tabs{display:flex;gap:8px;margin-bottom:30px;flex-wrap:wrap}
+.tab{height:40px;padding:0 16px;border-radius:var(--r-s);border:1px solid var(--line-2);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.where{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.diag{position:relative;min-height:340px}
+.box{position:absolute;border:1px solid var(--line-2);border-radius:18px;background:#fff}
+.box.big{left:0;top:16px;width:66%;bottom:0;padding:46px 22px 22px;background:transparent}
+.box .cap{position:absolute;top:-15px;left:18px;background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+.box .cap svg{width:14px;height:14px}
+.core{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;display:flex;gap:14px;align-items:center}
+.core .mk{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1D6,#E6A23C 60%,#B97A22);display:grid;place-items:center}
+.core .mk svg{width:12px;height:18px;color:var(--ink)}
+.core b{display:block;font-size:18px}
+.core small{color:var(--muted);font-size:13px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;background:var(--soft);border-radius:12px;padding:12px}
+.parts div{text-align:center;font-size:13px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.parts svg{width:18px;height:18px;color:var(--ink-2)}
+.link-line{position:absolute;left:66%;top:52%;width:8%;border-top:1px solid var(--line-2)}
+.box.llm{right:0;top:36%;width:26%;padding:14px 16px;box-shadow:var(--shadow);border-color:var(--line);font-size:13px}
+.box.llm b{display:block;margin-bottom:6px}
+.box.llm span{display:block;color:var(--muted)}
+.panel[hidden]{display:none}
+.where h3{font-size:19px}
+.ul{list-style:none;padding:0;margin:20px 0 22px;display:flex;flex-direction:column;gap:10px}
+.ul li{padding-left:14px;position:relative;color:var(--ink-2)}
+.ul li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;background:var(--gold);border-radius:1px}
+
+/* 拍板 */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;padding-top:44px;border-top:1px solid var(--line)}
+.rule h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:20px;font-weight:600}
+.rule h3 svg{width:20px;height:20px}
+.rule h4{font-size:15px;margin:0 0 4px;font-weight:700}
+.rule p{margin:0 0 20px;color:var(--ink-2);font-size:14.5px}
+.log{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:2;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.log b{color:var(--ink);font-weight:600;margin:0 10px}
+.log .wait{color:var(--gold-d);font-weight:600}
+.approve{border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow);padding:16px}
+.approve .k{font-size:12px;color:var(--gold-d);font-weight:700}
+.approve .t{font-weight:600;margin:4px 0 12px;font-size:14.5px}
+.approve .row{display:flex;gap:8px}
+
+/* 合作方式 + 团队图 */
+.team{background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid transparent;font-size:14.5px;cursor:default;transition:background .2s,border-color .2s}
+.steps li .n{width:22px;height:22px;border-radius:50%;background:var(--soft);font-size:12px;display:grid;place-items:center;font-weight:700;margin-top:2px}
+.steps li b{display:block;font-weight:700}
+.steps li span{color:var(--muted);font-size:13.5px}
+.steps li.on{border-color:var(--line-2);background:var(--paper)}
+.steps li.on .n{background:var(--ink);color:#fff}
+.org{display:flex;flex-direction:column;align-items:center}
+.node{border:1px solid var(--line-2);border-radius:12px;background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:13px;box-shadow:var(--shadow)}
+.node .k{font-size:11px;color:var(--quiet);display:block;line-height:1.2}
+.node b{font-size:15px;display:block;line-height:1.35}
+.node.boss{border:1.5px solid var(--ink)}
+.node .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--gold-l);color:var(--gold-d)}
+.vline{width:1px;height:26px;background:var(--line-2)}
+.flow{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:0 0 4px;flex-wrap:wrap;justify-content:center}
+.flow span{border:1px solid var(--line-2);border-radius:6px;padding:3px 9px;background:#fff}
+.flow span.you{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+.flow i{font-style:normal;color:var(--quiet)}
+.mates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.mate{border:1px solid var(--line);border-radius:10px;padding:12px 8px 10px;text-align:center;font-size:12.5px;background:var(--paper)}
+.mate{display:flex;flex-direction:column;align-items:center}
+.mate .pxbot{margin:0 auto 6px}
+.org-cap{margin-top:14px;font-size:12.5px;color:var(--quiet)}
+.after{margin-top:26px}
+
+/* 收尾 */
+.end{padding:120px 0 110px;text-align:center;background:linear-gradient(#FAFAF8,#F3F2EE)}
+.mini-orb{width:76px;height:76px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF6E3,#F4BE6A 45%,#E6A23C 65%,#A86A1E);box-shadow:0 18px 40px -14px rgba(201,130,42,.6)}
+.end h2{font-size:clamp(36px,4.4vw,56px)}
+.end .cta-row{justify-content:center;margin-top:34px}
+.end .fine{margin-top:20px;font-size:13px;color:var(--muted)}
+footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 34px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.1fr 1.3fr 1fr 1fr 1fr;gap:32px}
+.fgrid .tag{color:var(--ink-2);margin:0}
+.fgrid h4{font-size:13px;color:var(--gold-d);margin:0 0 12px;font-weight:700}
+.fgrid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.fgrid a{text-decoration:none;color:var(--ink-2)}
+.fgrid a:hover{color:var(--ink)}
+.fbot{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.fbot a{color:var(--muted);text-decoration:none;margin-left:18px}
+
+/* 像素角色 */
+.pxbot{position:relative;display:inline-block;width:calc(32px * var(--s,3));height:calc(32px * var(--s,3));flex:0 0 auto;vertical-align:bottom}
+.pxbot .ly{position:absolute;inset:0;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
+.pxbot.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-10px)}}
+
+/* 响应式 */
+@media (max-width:1080px){
+  .nav{display:none}
+  .menu-btn{display:block}
+  .top-cta{display:none}
+  .nav.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--paper);padding:14px 32px 22px;border-bottom:1px solid var(--line);gap:14px;font-size:16px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr 1fr}
+  .fgrid > div:first-child,.fgrid > div:nth-child(2){grid-column:span 3}
+}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .hero .wrap,.head,.dirs,.where,.team{grid-template-columns:1fr}
+  .head{gap:16px;margin-bottom:40px}
+  .stage{height:460px}
+  .orb{width:300px;height:300px}
+  .ring.a{width:380px;height:360px}.ring.b{width:420px;height:330px}
+  .note.n1{top:10px}.note.n2{top:330px}
+  .sec{padding:80px 0}
+  .app{grid-template-columns:1fr;height:520px}
+  .side{display:none}
+  .stack{height:520px;transform:scale(.82);transform-origin:left top;margin-bottom:-90px}
+  .plates{width:62%}.legend{width:42%}
+  .rules{grid-template-columns:1fr 1fr}
+  .team{padding:24px}
+}
+@media (max-width:560px){
+  h1{font-size:29px;letter-spacing:-.03em}
+  .ready{gap:12px 18px;font-size:13px}
+  .stage{height:420px}
+  .orb{width:250px;height:250px}
+  .crew .pxbot{--s:2!important}
+  .note{max-width:210px;font-size:12.5px}
+  .note.n2{top:318px}
+  .made{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .rules{grid-template-columns:1fr}
+  .mates{grid-template-columns:repeat(2,1fr)}
+  .stack{transform:scale(.6);margin-bottom:-210px;width:166%}
+  .stats{gap:32px}
+  .cta-row .btn{flex:1;justify-content:center}
+  .fbot a{margin:0 18px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mk" viewBox="0 0 141 214"><polygon points="0,0 141,0 0,123" fill="currentColor"/><polygon points="141,41 141,214 39.5,127.5" fill="currentColor"/><polygon points="0,138 43,176.5 0,214" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-half" viewBox="0 0 16 16"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.5 2.5h-2a1 1 0 0 0-1 1C2.5 9 7 13.5 12.5 13.5a1 1 0 0 0 1-1v-2l-2.6-1-1.3 1.3A7 7 0 0 1 5.2 6.4l1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 20 20"><path d="M10 2l6 2.5v5c0 4-2.7 7-6 8.5-3.3-1.5-6-4.5-6-8.5v-5z" fill="currentColor" opacity=".15"/><path d="M10 2l6 2.5v5c0 4-2.7 7-6 8.5-3.3-1.5-6-4.5-6-8.5v-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-db" viewBox="0 0 20 20"><ellipse cx="10" cy="5" rx="6" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 20 20"><path d="M3 17h14M6 14V9M10 14V5M14 14v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 20 20"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 17c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.8v6.4M6.8 10h6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 20 20"><rect x="4" y="4.5" width="12" height="8.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 15.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 20 20"><path d="M6 15.5a3.5 3.5 0 0 1-.4-7A4.5 4.5 0 0 1 14.3 7 3.3 3.3 0 0 1 14.5 15.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 20 20"><path d="M2.5 5.5a1 1 0 0 1 1-1h4l1.5 2h7.5a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-export" viewBox="0 0 20 20"><path d="M10 3v9M6.5 6.5L10 3l3.5 3.5M4 12.5v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="7.3" y="7.3" width="5.4" height="5.4" rx=".8" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="岩霖科技首页"><svg viewBox="0 0 141 214"><use href="#mk"/></svg><span>岩霖科技<small>深圳市岩霖信息科技有限公司</small></span></a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/marketing/">市场营销团队</a>
+      <a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/software/">软件开发团队</a>
+      <a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/mechanical/">机械设计团队</a>
+      <a href="#jobs">岗位库</a>
+      <a href="#how">合作方式</a>
+      <a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/faq/">常见问题</a>
+      <a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/about/">关于岩霖</a>
+    </nav>
+    <div class="top-cta">
+      <a class="btn btn-line btn-sm" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/#trial">免费试用</a>
+      <a class="btn btn-dark btn-sm" href="tel:13926516196">聊聊你的业务</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<div class="wrap ready" aria-label="已备好的方向">
+  <em>已提前备好</em>
+  <span><svg><use href="#i-chart"/></svg>市场营销</span>
+  <span><svg><use href="#i-code"/></svg>软件开发</span>
+  <span><svg><use href="#i-gear"/></svg>机械设计</span>
+  <span><svg><use href="#i-user"/></svg>个人助理</span>
+  <span><svg><use href="#i-plus"/></svg>其他行业，欢迎聊聊</span>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="count"><i></i><span><b>8 个 AI 岗位</b>已上岗，另有 12 个即将上岗</span></div>
+      <h1>你懂业务，<br>我们帮你把 AI 工具用好。</h1>
+      <p class="lead">业务你最懂，工具的事交给我们。软件开发、机械设计和市场营销已依照行业经验提前备好：可以只要一个 AI 岗位，也可以挑几个组成 AI 团队。先免费试用，合适就继续使用。</p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="tel:13926516196"><svg><use href="#i-phone"/></svg>聊聊你的业务</a>
+        <a class="btn btn-line" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/#trial">免费试用</a>
+      </div>
+      <div class="cta-wide"><a class="btn btn-line" href="#jobs">去岗位库挑岗位<svg><use href="#i-arrow"/></svg></a></div>
+      <p class="tel">电话 <a href="tel:13926516196">139 2651 6196</a>（宋先生），周一至周五 9:00–18:00</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="ring a"></div><div class="ring b"></div>
+      <div class="orb"></div>
+      <div class="crew"><i data-bot="research" data-s="3.2"></i><i data-bot="mail" data-s="4"></i><i data-bot="me" data-s="3.2"></i></div>
+      <div class="note n1"><svg><use href="#i-shield"/></svg><span><b>对外发出的，都先经你确认。</b>邮件、图纸、上线的网站</span></div>
+      <div class="note n2"><svg><use href="#i-db"/></svg><span><b>资料放在哪里，你来选。</b>你公司的电脑，或我们的服务器</span></div>
+      <p class="made">市场研究、邮件营销、机械设计工程师，都是 <b>岩霖的 AI 岗位</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <h2>交给它一件事，<br>看它怎么做完。</h2>
+      <p>说出你要做的事，AI 岗位一步步做出来：找客户、写开发信、出图纸、做页面。需要对外发出的，停在那里等你点头。</p>
+    </div>
+    <div class="app" data-look>
+      <aside class="side">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="ws"><span class="mk"><svg viewBox="0 0 141 214"><use href="#mk"/></svg></span>你的公司</div>
+        <div class="search"><svg><use href="#i-search"/></svg>搜索岗位或对话</div>
+        <div class="convs" id="convs"></div>
+        <div class="side-foot">
+          <a href="#jobs"><svg><use href="#i-folder"/></svg>岗位库</a>
+          <a href="#how"><svg><use href="#i-user"/></svg>合作方式</a>
+          <div class="me"><i>宋</i>宋先生</div>
+        </div>
+      </aside>
+      <div class="main">
+        <div class="mhead"><span id="mTitle">邮件营销</span><span class="tag">示意演示</span></div>
+        <div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div></div>
+        <div class="ask"><span class="t" id="askT"></span><span class="go"><svg><use href="#i-arrow"/></svg></span></div>
+      </div>
+    </div>
+    <div class="below">
+      <span>画面里的公司、邮件和对话都是示意，自动循环播放；点左侧岗位可以切换。</span>
+      <a class="tlink" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/#trial">用你手头的工作试一试<svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <h2>三个方向已备好，<br>其他行业也接。</h2>
+      <p>按你要完成的事来选：一个 AI 岗位承担一个具体岗位的职责；几个岗位组成 AI 团队，完成一段指定的业务流程。</p>
+    </div>
+    <div class="dirs">
+      <div>
+        <div class="dir">
+          <h3>市场营销</h3>
+          <p class="sub-p">从市场扫描、网站设计到发送开发信，由一支 AI 团队完成，关键环节由你决定。</p>
+          <div class="chips"><span>市场研究</span><span>客户搜索</span><span>邮件营销</span><span>网站设计</span><span class="soon">品牌、社媒、内容、广告与 SEO 即将上岗</span></div>
+          <a class="tlink" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/marketing/">看一项工作怎么完成<svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="dir">
+          <h3>机械设计</h3>
+          <p class="sub-p">用一句话描述零件，就能得到 3D 图、工程图和 BOM；需要修改时，说明修改之处即可。</p>
+          <a class="tlink" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/mechanical/">看机械设计<svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="dir">
+          <h3>软件开发</h3>
+          <p class="sub-p">把网站、询盘库、发信通道、看板和自动化做出来、管起来。</p>
+          <a class="tlink" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/software/">看软件开发<svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="dir">
+          <h3>其他行业</h3>
+          <p class="sub-p">你懂自己的业务、知道这活该怎么干，就可以聊。个人助理等岗位也可以用。</p>
+        </div>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <div class="plates">
+          <div class="plate p4"><div class="lb"></div></div>
+          <div class="plate p3"><div class="lb"></div><div class="bots"><i data-bot="site" data-s="1.6"></i><i data-bot="blk" data-s="1.6"></i><i data-bot="pa" data-s="1.6"></i></div></div>
+          <div class="plate p2"><div class="lb"></div><div class="bots"><i data-bot="research" data-s="1.6"></i><i data-bot="mail" data-s="1.6"></i></div></div>
+          <div class="plate p1"><div class="lb"></div></div>
+        </div>
+        <div class="legend">
+          <div class="lg l1"><b>你的业务</b>你说要完成哪件事，<br>关键环节由你决定</div>
+          <div class="lg l2"><b>AI 团队</b>多个岗位协同，<br>完成一段业务流程</div>
+          <div class="lg l3"><b>AI 岗位</b>AI 专岗或 AI 助理，<br>承担一个岗位的职责</div>
+          <div class="lg l4"><b>你的电脑或我们的服务器</b>资料放哪里你来选，<br>AI 处理调用云端大模型</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="jobs">
+  <div class="wrap">
+    <div class="head">
+      <h2>20 个 AI 岗位，<br>挑几个组成你的团队。</h2>
+      <p>每个岗位都写清楚它做什么、哪些环节由你决定。已上岗的可以直接试用，即将上岗的也可以先聊需求。</p>
+    </div>
+    <div id="jobGrid"></div>
+    <div class="more">
+      <span>“××· 小岩”是岗位旁的称呼；岗位的正式名称是 AI 岗位。</span>
+      <a class="tlink" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/jobs/">去岗位库看每个岗位做什么<svg width="16" height="16"><use href="#i-out"/></svg></a>
+    </div>
+    <div class="stats">
+      <span class="lbl">现在的岗位库</span>
+      <div class="stat"><b>8</b><span>个 AI 岗位已上岗</span></div>
+      <div class="stat"><b>12</b><span>个即将上岗</span></div>
+      <div class="stat"><b>3</b><span>个方向提前备好</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="head">
+      <h2>自己摸索，<br>还是交给岩霖？</h2>
+      <p>工具买回来，要用得起来。差别不在买到什么，而在用的过程中：谁来配置、谁来调整、谁来拍板。</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr>
+          <th></th>
+          <th class="us"><span class="us-name"><svg viewBox="0 0 141 214"><use href="#mk"/></svg><b>岩霖科技</b></span><small>AI 团队与 AI 岗位</small></th>
+          <th><b>自己买 AI 工具</b><small>通用软件，自己配置</small></th>
+          <th><b>招人或外包</b><small>按人或按项目付费</small></th>
+        </tr></thead>
+        <tbody>
+          <tr><th>开始用</th>
+            <td class="us"><div class="v y"><svg><use href="#i-check"/></svg><div><b>拿来就能用</b><span>三个方向已依照行业经验提前备好</span></div></div></td>
+            <td><div class="v n"><svg><use href="#i-x"/></svg><div><b>从零摸索</b><span>自己研究怎么配、怎么接进业务</span></div></div></td>
+            <td><div class="v h"><svg><use href="#i-half"/></svg><div><b>先找到合适的人</b><span>招聘或比选需要时间</span></div></div></td></tr>
+          <tr><th>合不合适</th>
+            <td class="us"><div class="v y"><svg><use href="#i-check"/></svg><div><b>先免费试用</b><span>用手头正在做的工作测试，不合适随时停用</span></div></div></td>
+            <td><div class="v h"><svg><use href="#i-half"/></svg><div><b>试用期看软件</b><span>能不能贴合你的做法，要自己试出来</span></div></div></td>
+            <td><div class="v n"><svg><use href="#i-x"/></svg><div><b>做了才知道</b><span>合同或劳动关系，调整成本高</span></div></div></td></tr>
+          <tr><th>用的过程中</th>
+            <td class="us"><div class="v y"><svg><use href="#i-check"/></svg><div><b>一同打磨</b><span>哪里不合适告诉我们，让工具逐步贴合你的做法</span></div></div></td>
+            <td><div class="v n"><svg><use href="#i-x"/></svg><div><b>自己调</b><span>遇到问题查文档、问社区</span></div></div></td>
+            <td><div class="v h"><svg><use href="#i-half"/></svg><div><b>靠沟通</b><span>效果取决于具体的人</span></div></div></td></tr>
+          <tr><th>对外发出的产出</th>
+            <td class="us"><div class="v y"><svg><use href="#i-check"/></svg><div><b>都先经你确认</b><span>邮件、图纸、上线的网站</span></div></div></td>
+            <td><div class="v h"><svg><use href="#i-half"/></svg><div><b>看你怎么设置</b><span>审批流程要自己搭</span></div></div></td>
+            <td><div class="v h"><svg><use href="#i-half"/></svg><div><b>看约定</b><span>需要你另外盯</span></div></div></td></tr>
+          <tr><th>资料放在哪里</th>
+            <td class="us"><div class="v y"><svg><use href="#i-check"/></svg><div><b>你来选</b><span>你公司的电脑，或我们的服务器</span></div></div></td>
+            <td><div class="v h"><svg><use href="#i-half"/></svg><div><b>多在软件厂商那里</b><span>导出格式由软件决定</span></div></div></td>
+            <td><div class="v h"><svg><use href="#i-half"/></svg><div><b>在对方手里</b><span>交接时要整理</span></div></div></td></tr>
+          <tr><th>域名、邮箱、运维</th>
+            <td class="us"><div class="v y"><svg><use href="#i-check"/></svg><div><b>也可以交给我们</b><span>域名、企业邮箱、部署上线和日常运维</span></div></div></td>
+            <td><div class="v n"><svg><use href="#i-x"/></svg><div><b>自己处理</b><span>软件通常不管这些</span></div></div></td>
+            <td><div class="v h"><svg><use href="#i-half"/></svg><div><b>另外谈</b><span>通常不在范围内</span></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cmp-foot">
+      <div class="legend-x"><span><svg style="color:var(--ok)"><use href="#i-check"/></svg>直接具备</span><span><svg style="color:var(--quiet)"><use href="#i-half"/></svg>视情况</span><span><svg style="color:var(--no)"><use href="#i-x"/></svg>需要你自己来</span></div>
+      <a class="tlink" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/faq/">常见问题<svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft">
+  <div class="wrap">
+    <div class="head">
+      <h2>资料放在哪里，<br>你来选。</h2>
+      <p>两种用法：装在你公司的电脑上，资料存在你那里；或者放在我们的服务器上，不用你准备机器。</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="资料放在哪里">
+      <button class="tab" role="tab" id="t-local" aria-selected="true" aria-controls="p-local">装在你公司的电脑上</button>
+      <button class="tab" role="tab" id="t-cloud" aria-selected="false" aria-controls="p-cloud" tabindex="-1">放在我们的服务器上</button>
+    </div>
+    <div class="panel where" role="tabpanel" id="p-local" aria-labelledby="t-local">
+      <div class="diag" aria-hidden="true">
+        <div class="box big"><span class="cap"><svg><use href="#i-laptop"/></svg>你公司的电脑</span>
+          <div class="core"><span class="mk"><svg viewBox="0 0 141 214"><use href="#mk"/></svg></span><div><b>岩霖 AI 岗位</b><small>装在你的电脑上</small></div></div>
+          <div class="parts"><div><svg><use href="#i-folder"/></svg>你的资料</div><div><svg><use href="#i-export"/></svg>按需导出</div><div><svg><use href="#i-user"/></svg>你来确认</div></div>
+        </div>
+        <span class="link-line"></span>
+        <div class="box llm"><b>云端大模型服务</b><span>需要 AI 处理的内容</span></div>
+      </div>
+      <div>
+        <h3>资料存在你那里</h3>
+        <p class="sub-p">装在你公司的电脑上，资料保存在你自己的机器里，可以按你需要的格式导出。</p>
+        <ul class="ul"><li>资料存在你自己的电脑上</li><li>按你需要的格式导出</li><li>需要 AI 处理的内容，会调用云端大模型服务</li></ul>
+        <a class="tlink" href="tel:13926516196">聊聊你的情况<svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="panel where" role="tabpanel" id="p-cloud" aria-labelledby="t-cloud" hidden>
+      <div class="diag" aria-hidden="true">
+        <div class="box big"><span class="cap"><svg><use href="#i-cloud"/></svg>岩霖的服务器</span>
+          <div class="core"><span class="mk"><svg viewBox="0 0 141 214"><use href="#mk"/></svg></span><div><b>岩霖 AI 岗位</b><small>我们来部署和运维</small></div></div>
+          <div class="parts"><div><svg><use href="#i-laptop"/></svg>浏览器打开</div><div><svg><use href="#i-gear"/></svg>我们运维</div><div><svg><use href="#i-user"/></svg>你来确认</div></div>
+        </div>
+        <span class="link-line"></span>
+        <div class="box llm"><b>云端大模型服务</b><span>需要 AI 处理的内容</span></div>
+      </div>
+      <div>
+        <h3>不用你准备机器</h3>
+        <p class="sub-p">放在我们的服务器上，部署上线和日常运维由我们来做，你直接用。</p>
+        <ul class="ul"><li>不用你准备机器</li><li>部署上线和日常运维交给我们</li><li>需要 AI 处理的内容，会调用云端大模型服务</li></ul>
+        <a class="tlink" href="tel:13926516196">聊聊你的情况<svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <h2>关键环节，<br>都由你拍板。</h2>
+      <p>AI 岗位把活干完，你决定发不发、用不用。哪一版上线、查哪个市场、哪封信发出去，都由你决定。</p>
+    </div>
+    <div class="rules">
+      <div class="rule">
+        <h3><svg><use href="#i-shield"/></svg>先经你确认</h3>
+        <h4>对外发出的都要过你</h4><p>发给客户的邮件、送去加工的图纸和准备上线的网站，都要先经你确认。</p>
+        <h4>发加工前有人复核</h4><p>机械设计出的图纸，发加工前由你的工程师复核。</p>
+      </div>
+      <div class="rule">
+        <h3><svg><use href="#i-stop"/></svg>随时可以停</h3>
+        <h4>先试，再决定</h4><p>免费试用，用手头正在做的工作测试它。每个手机号每天所有功能合计 10 次。</p>
+        <h4>不合适就停用</h4><p>合适就继续使用，不合适随时可以停用。</p>
+      </div>
+      <div class="rule">
+        <h3><svg><use href="#i-phone"/></svg>有人一起调</h3>
+        <h4>致电客服</h4><p>使用中有不顺手的地方，可以致电客服，我们与你一起调整。周一至周五 9:00–18:00（法定节假日除外）。</p>
+        <h4>杂事也可以交给我们</h4><p>域名、企业邮箱、部署上线和日常运维。</p>
+      </div>
+      <div class="rule">
+        <div class="log" aria-label="示意记录">
+          <div>10:42<b>客户搜索</b>找到 12 家对口进口商</div>
+          <div>10:46<b>邮件营销</b>写好 12 封开发信</div>
+          <div>10:47<b>邮件营销</b><span class="wait">等你确认</span></div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="approve" aria-label="示意确认卡片">
+          <div class="k">需要你确认</div>
+          <div class="t">邮件营销 · 小岩想发出 12 封开发信</div>
+          <div class="row"><span class="pill d">确认发出</span><span class="pill">先看看</span><span class="pill">改一改</span></div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="approve" aria-label="示意确认卡片">
+          <div class="k">需要你决定</div>
+          <div class="t">网站设计 · 小岩做好了两版产品页</div>
+          <div class="row"><span class="pill d">上线 A 版</span><span class="pill">上线 B 版</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>一位老板，<br>一支 AI 团队。</h2>
+      <p>先说你要完成的事，再说 AI 怎么参与。以市场营销为例：市场扫描、写开发信、由你决定、安全发出。</p>
+    </div>
+    <div class="team">
+      <ol class="steps" id="steps">
+        <li class="on"><span class="n">1</span><div><b>说说你要做的事</b><span>你现在要做什么、卡在哪里</span></div></li>
+        <li><span class="n">2</span><div><b>先试一试</b><span>免费试用，用手头正在做的工作测试它</span></div></li>
+        <li><span class="n">3</span><div><b>直接上手</b><span>合适就继续使用，不合适随时可以停用</span></div></li>
+        <li><span class="n">4</span><div><b>在使用中一同打磨</b><span>有不顺手的地方，致电客服，一起调整</span></div></li>
+      </ol>
+      <div class="org" aria-hidden="true">
+        <div class="node boss"><span class="av">你</span><div><span class="k">老板</span><b>出口业务负责人</b>这个月想开发德国市场</div></div>
+        <div class="vline"></div>
+        <div class="flow"><span>市场扫描</span><i>→</i><span>写开发信</span><i>→</i><span class="you">由你决定</span><i>→</i><span>安全发出</span></div>
+        <div class="mates">
+          <div class="mate"><i data-bot="research" data-s="2"></i>市场研究</div>
+          <div class="mate"><i data-bot="blk" data-s="2"></i>客户搜索</div>
+          <div class="mate"><i data-bot="mail" data-s="2"></i>邮件营销</div>
+          <div class="mate"><i data-bot="site" data-s="2"></i>网站设计</div>
+        </div>
+        <p class="org-cap">市场营销 AI 团队：4 个岗位已上岗，1 位老板拍板</p>
+      </div>
+    </div>
+    <div class="after"><a class="tlink" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/how-we-work/">看合作方式<svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="mini-orb" aria-hidden="true"></div>
+    <h2>先说说你要完成的<br>那件事。</h2>
+    <div class="cta-row">
+      <a class="btn btn-dark" href="tel:13926516196"><svg><use href="#i-phone"/></svg>聊聊你的业务</a>
+      <a class="btn btn-line" href="https://hub.accrepo.com/prototypes/yanlin-website-v20/#trial">免费试用</a>
+    </div>
+    <p class="fine">电话 139 2651 6196（宋先生）。免费试用：每个手机号每天所有功能合计 10 次，试用不代发邮件。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="./"><svg viewBox="0 0 141 214"><use href="#mk"/></svg>岩霖科技</a></div>
+      <div><p class="tag">你懂业务，我们帮你把 AI 工具用好。软件开发、机械设计和市场营销已提前备好，其他行业也欢迎聊聊。</p></div>
+      <div><h4>我们做什么</h4><ul>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/marketing/">市场营销团队</a></li>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/software/">软件开发团队</a></li>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/mechanical/">机械设计团队</a></li></ul></div>
+      <div><h4>了解岩霖</h4><ul>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/jobs/">岗位库</a></li>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/how-we-work/">合作方式</a></li>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/faq/">常见问题</a></li>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/about/">关于岩霖</a></li>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/privacy/">隐私政策</a></li></ul></div>
+      <div><h4>下一步</h4><ul>
+        <li><a href="tel:13926516196">聊聊你的业务</a></li>
+        <li><a href="tel:13926516196">电话 139 2651 6196（宋先生）</a></li>
+        <li><a href="https://hub.accrepo.com/prototypes/yanlin-website-v20/#trial">免费试用</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 深圳市岩霖信息科技有限公司<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备17066224号-1</a></span>
+      <span>演示里的公司、邮件和对话都是示意</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BASE = 'assets/pixabots/';
+  var EYES = {'cheeky-terminal':[16,'seq'],'glasses':[2,'blink'],'human':[2,'blink'],'human-2':[2,'blink'],'terminal':[2,'blink'],'terminal-green':[2,'blink'],'terminal-round':[2,'blink'],'tight-visor':[8,'seq'],'visor':[8,'seq'],'wayfarer':[4,'seq'],'wayfarer-face':[8,'seq']};
+  var BLINK = [0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0];
+  var BOTS = {
+    research:{p:['radar','backpack','commodore','glasses'],v:'brand',n:'市场研究'},
+    blk:{p:['spikes','fire','bowl','tight-visor'],v:'brand',n:'客户搜索'},
+    mail:{p:['antenna','swag','box','terminal'],v:'brand',n:'邮件营销'},
+    site:{p:['bulb','tank','frame','monitor-round'],v:'cream',n:'网站设计'},
+    brand:{p:['lollypop','wings','bowl','wayfarer'],v:'soon',n:'品牌管理'},
+    online:{p:['disco','fire','blob-blue','tight-visor'],v:'soon',n:'线上营销'},
+    social:{p:['bunny-ears','backpack','box','human-2'],v:'soon',n:'社媒营销'},
+    content:{p:['plant','heart','frame','glasses'],v:'soon',n:'内容营销'},
+    sw3:{p:['mohawk','tank','commodore','monitor'],v:'cream',n:'运维工程师'},
+    sw2:{p:['antenna','backpack','ac','terminal-green'],v:'brand',n:'测试工程师'},
+    sdev:{p:['bun','swag','frame','cheeky-terminal'],v:'soon',n:'独立站开发工程师'},
+    idb:{p:['bulb','backpack','bowl','mustache'],v:'soon',n:'询盘库工程师'},
+    dash:{p:['mohawk','claws','blob-blue','big-face'],v:'soon',n:'数据看板工程师'},
+    mauto:{p:['plant','wings','ac','terminal-round'],v:'soon',n:'营销自动化工程师'},
+    me:{p:['horns','tank','punch-bowl','visor'],v:'brand',n:'机械设计工程师'},
+    me2:{p:['radar','tank','box','tight-visor'],v:'soon',n:'电气设计工程师'},
+    me3:{p:['bulb','claws','punch-bowl','terminal-light'],v:'soon',n:'采购工程师'},
+    meS1:{p:['spikes','tank','frame','visor'],v:'soon',n:'项目管理工程师'},
+    meS2:{p:['horns','backpack','ac','glasses'],v:'soon',n:'非标方案工程师'},
+    pa:{p:['leaf','heart','blob','human'],v:'cream',n:'个人助理'}
+  };
+  var GROUPS = [
+    ['市场营销',['research','blk','mail','site','brand','online','social','content']],
+    ['软件开发',['sw3','sw2','sdev','idb','dash','mauto']],
+    ['机械设计',['me','me2','me3','meS1','meS2']],
+    ['通用',['pa']]
+  ];
+
+  // 岗位库网格
+  var jg = document.getElementById('jobGrid'), h = '';
+  GROUPS.forEach(function(g){
+    var up = g[1].filter(function(k){return BOTS[k].v !== 'soon';}).length;
+    h += '<div class="grp"><span>' + g[0] + '</span><small>' + up + ' 个已上岗' + (g[1].length - up ? '，' + (g[1].length - up) + ' 个即将上岗' : '') + '</small></div><div class="grid">';
+    g[1].forEach(function(k){
+      var b = BOTS[k], soon = b.v === 'soon';
+      h += '<div class="cell' + (soon ? ' soon' : '') + '"><i data-bot="' + k + '" data-s="2.2"></i><span class="nm">' + b.n + ' · 小岩</span><span class="st">' + (soon ? '即将上岗' : '已上岗') + '</span></div>';
+    });
+    h += '</div>';
+  });
+  jg.innerHTML = h;
+
+  // 像素角色
+  var all = [];
+  function make(el){
+    var b = BOTS[el.getAttribute('data-bot')]; if (!b) return;
+    el.classList.add('pxbot'); el.setAttribute('aria-hidden','true');
+    var s = el.getAttribute('data-s'); if (s) el.style.setProperty('--s', s);
+    var layers = [];
+    ['top','body','heads','eyes'].forEach(function(c,i){
+      var d = document.createElement('i'); d.className = 'ly';
+      var name = b.p[i], info = (c === 'eyes' && EYES[name]) ? EYES[name] : [1,'static'];
+      d.style.backgroundImage = 'url(' + BASE + b.v + '/' + c + '/' + name + '.png)';
+      d.style.backgroundSize = (info[0]*100) + '% 100%';
+      el.appendChild(d); layers.push({el:d, fr:info[0], kind:info[1]});
+    });
+    all.push({el:el, layers:layers, still:b.v === 'soon', ph:(all.length*5)%16});
+  }
+  function scan(root){ (root||document).querySelectorAll('[data-bot]:not(.pxbot)').forEach(make); }
+  scan();
+  var tick = 0;
+  if (!REDUCE) setInterval(function(){
+    tick = (tick+1)%16;
+    all.forEach(function(o){
+      if (o.still || !o.el.isConnected) return;
+      o.layers.forEach(function(l){
+        if (l.fr > 1){ var f = l.kind === 'blink' ? BLINK[(tick+o.ph)%16] : tick % l.fr; l.el.style.backgroundPosition = (f/(l.fr-1)*100) + '% 0'; }
+      });
+    });
+  }, 90);
+  if (!REDUCE) document.addEventListener('pointerover', function(e){
+    var c = e.target.closest && e.target.closest('.cell,.mate,.conv'); if (!c || c._h) return;
+    var p = c.querySelector('.pxbot'); if (!p) return;
+    c._h = 1; p.classList.remove('hop'); void p.offsetWidth; p.classList.add('hop');
+    setTimeout(function(){ c._h = 0; }, 500);
+  });
+
+  // 菜单
+  var mb = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+  mb.addEventListener('click', function(){ var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  nav.addEventListener('click', function(e){ if (e.target.tagName === 'A') { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+
+  // 标签页
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t){
+    tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ sel(t); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; sel(n); n.focus(); }
+    });
+  });
+
+  // 合作方式步骤：进入画面时依次点亮一次
+  var steps = [].slice.call(document.querySelectorAll('#steps li'));
+  if (!REDUCE && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      if (!es[0].isIntersecting) return; io.disconnect();
+      var k = 0; var t = setInterval(function(){ k++; if (k >= steps.length){ clearInterval(t); return; } steps.forEach(function(s,j){ s.classList.toggle('on', j === k); }); }, 1400);
+    }, {threshold:.5});
+    io.observe(document.getElementById('steps'));
+  }
+  steps.forEach(function(s){ s.addEventListener('pointerenter', function(){ steps.forEach(function(x){ x.classList.toggle('on', x === s); }); }); });
+
+  // 演示窗
+  var SC = [
+    {k:'mail', t:'10:47', sub:'12 封开发信等你确认',
+     u:'帮我找德国做户外家具的进口商，写一封开发信。',
+     b:['找到 12 家对口的进口商，按年进口量排好了序。开发信按每家的主营产品分别写好，用的是你的口吻。',
+        {k:'需要你确认', body:'12 封开发信已写好，确认后才会发出。', chips:['德语 8 封','英语 4 封'], pills:['确认发出','先看看']}]},
+    {k:'site', t:'昨天', sub:'两版产品页等你挑',
+     u:'给我们的不锈钢保温杯做一版产品展示页。',
+     b:['按你给的产品资料做了两版：一版突出保温时长，一版突出材质和工艺。',
+        {k:'需要你决定', body:'哪一版上线，由你决定。', chips:['A 版 · 保温时长','B 版 · 材质工艺'], pills:['上线 A 版','上线 B 版']}]},
+    {k:'pa', t:'周一', sub:'周五 14:50 提醒你',
+     u:'提醒我周五下午 3 点给王总回电话，顺便带上报价单。',
+     b:['好的，周五 14:50 提醒你，报价单会附在提醒里。',
+        {k:'待办', body:'给王总回电话', chips:['周五 15:00','附：报价单'], ok:'已加入待办'}]},
+    {k:'me', t:'周一', sub:'图纸等工程师复核',
+     u:'做一个 60×40 的铝合金安装支架，厚 3 毫米，四个角各打一个 M6 孔。',
+     b:['3D 图、工程图和 BOM 已经出好。需要修改时，说明修改之处即可。',
+        {k:'发加工前', body:'请你的工程师复核图纸。', chips:['支架.step','支架工程图.pdf','BOM.xlsx'], pills:['送去复核','改一改']}]}
+  ];
+  var convs = document.getElementById('convs'), msgs = document.getElementById('msgs'), title = document.getElementById('mTitle'), askT = document.getElementById('askT');
+  convs.innerHTML = SC.map(function(s, i){
+    return '<button class="conv" data-i="' + i + '"><span class="av"><i data-bot="' + s.k + '"></i></span><span><b>' + BOTS[s.k].n + '</b><small>' + s.sub + '</small></span><time>' + s.t + '</time></button>';
+  }).join('');
+  scan(convs);
+  function botAv(k){ return '<span class="who"><i data-bot="' + k + '"></i></span>'; }
+  function cardHtml(c){
+    return '<div class="card"><div class="k">' + c.k + '</div>' + c.body +
+      '<div class="row">' + c.chips.map(function(x){ return '<span class="chip">' + x + '</span>'; }).join('') + '</div>' +
+      (c.pills ? '<div class="row">' + c.pills.map(function(x, j){ return '<span class="pill' + (j ? '' : ' d') + '">' + x + '</span>'; }).join('') + '</div>' : '') +
+      (c.ok ? '<div class="row"><span class="chip ok">✓ ' + c.ok + '</span></div>' : '') + '</div>';
+  }
+  var timers = [], cur = 0, visible = false;
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function add(html, cls){ var d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; msgs.appendChild(d); scan(d); requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.classList.add('in'); }); }); return d; }
+  function play(i, auto){
+    timers.forEach(clearTimeout); timers = [];
+    cur = i; var s = SC[i];
+    [].forEach.call(convs.children, function(c, j){ c.classList.toggle('on', j === i); });
+    title.textContent = BOTS[s.k].n; msgs.innerHTML = ''; askT.textContent = '';
+    var botHtml = botAv(s.k) + '<div>' + s.b[0] + cardHtml(s.b[1]) + '</div>';
+    if (REDUCE){ add(s.u, 'u'); add(botHtml, 'b'); return; }
+    var n = 0;
+    (function type(){
+      if (n <= s.u.length){ askT.textContent = s.u.slice(0, n++); later(type, 45); return; }
+      later(function(){
+        askT.textContent = ''; add(s.u, 'u');
+        var ty = add(botAv(s.k) + '<div><span class="typing"><i></i><i></i><i></i></span></div>', 'b');
+        later(function(){ ty.remove(); add(botHtml, 'b'); if (auto) later(function(){ if (visible) play((cur + 1) % SC.length, true); }, 5200); }, 1500);
+      }, 350);
+    })();
+  }
+  var started = false;
+  convs.addEventListener('click', function(e){ var b = e.target.closest('.conv'); if (b){ started = true; visible = true; play(+b.getAttribute('data-i'), true); } });
+  play(0, false);
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      visible = es[0].isIntersecting;
+      if (visible && !started){ started = true; play(0, true); }
+    }, {threshold:.35}).observe(document.querySelector('.app'));
+  }
+})();
+</script>
+</body>
+</html>
