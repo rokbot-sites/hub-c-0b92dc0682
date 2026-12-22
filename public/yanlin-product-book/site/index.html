@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>岩霖科技｜内部审阅</title><style>:root{--ink:#201A16;--gold:#E6A23C;--dg:#8A5810;--bg:#FBF6EE;--pp:#FFFDF8;--ln:#E9DFCF;--mu:#6B6058}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+#lock{min-height:100vh;display:grid;place-items:center;padding:24px}#lock form{background:var(--pp);border:1px solid var(--ln);border-radius:16px;padding:36px;width:min(400px,100%)}#lock h1{font-size:22px;margin:0 0 8px}#lock input{width:100%;font:inherit;padding:11px 14px;border:1px solid #B9AB97;border-radius:8px;margin:6px 0 14px}#lock button{font:inherit;font-weight:700;width:100%;background:var(--gold);border:0;border-radius:8px;padding:12px;cursor:pointer}#er{color:#A3341C;min-height:28px;margin:10px 0 0}</style></head><body><div id="lock"><form><h1>内部审阅</h1><p>请输入访问密码。</p><label for="pw">密码</label><input id="pw" type="password" autocomplete="current-password" required><button>打开</button><p id="er" role="alert"></p></form></div>
+<script>
+const $=i=>document.getElementById(i),b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function op(pw){const d=await(await fetch('/site/data.json')).json();
+const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(d.s),iterations:d.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(d.i)},a,b(d.c)));
+try{sessionStorage.setItem('k',pw)}catch(e){}
+const r=document.createElement('div');r.innerHTML=t;$('lock').replaceWith(r)}
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();$('er').textContent='正在打开…';try{await op($('pw').value.trim())}catch(x){$('er').textContent=x.name==='OperationError'?'密码不对，请重新输入。':'没有打开，请检查网络后重试。'}};
+(async()=>{let k=location.hash.startsWith('#k=')?decodeURIComponent(location.hash.slice(3)):'';if(k)history.replaceState(null,'',location.pathname);else try{k=sessionStorage.getItem('k')||''}catch(e){}if(k)try{await op(k)}catch(e){$('er').textContent='密码不对，请重新输入。'}})()
+</script>
+</body></html>
