@@ -13,6 +13,10 @@
   },
   "routes": [
     {
+      "pattern": "yanlin-product-book.accrepo.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "yanlin-website-v21.accrepo.com",
       "custom_domain": true
     }
