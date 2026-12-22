@@ -109,7 +109,7 @@ h3{font-size:17px;font-weight:700;margin:0 0 8px;letter-spacing:-.005em}
 .sub-p{color:var(--ink-2);margin:0}
 
 /* 演示窗 */
-.app{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:0 30px 80px -40px rgba(32,26,22,.35);display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:696px;overflow:hidden}
+.app{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:0 30px 80px -40px rgba(32,26,22,.35);display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:724px;overflow:hidden}
 .side{background:#F7F6F3;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 12px}
 .dots{display:flex;gap:7px;margin:2px 4px 16px}
 .dots i{width:11px;height:11px;border-radius:50%;background:#E5584F}
@@ -157,13 +157,15 @@ h3{font-size:17px;font-weight:700;margin:0 0 8px;letter-spacing:-.005em}
 .cf em{margin-left:auto;font-style:normal;font-size:14.5px;color:var(--muted)}
 .pill{font-size:15.5px;line-height:1.5;border-radius:9px;padding:8px 20px;border:1px solid var(--line-2);background:#fff;font-weight:600;white-space:nowrap}
 .pill.d{background:var(--ink);color:#fff;border-color:var(--ink)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 18px}
 .two figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.two svg,.cad svg{display:block;width:100%;height:auto}
+.two img,.cad img{display:block;width:100%;height:auto}
+.cad img{height:100%;object-fit:cover}
 .two figcaption{padding:7px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
 .two figcaption b{color:var(--ink);margin-right:8px}
-.cad{display:grid;grid-template-columns:300px 1fr}
-.cad .dw{border-right:1px solid var(--line);padding:6px 10px}
+.cad{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+.cad .chip{font-size:12px;padding:2px 7px}
+.cad .dw{border-right:1px solid var(--line);min-height:0}
 .spec{padding:10px 22px;font-size:15.5px;display:flex;flex-direction:column;justify-content:center}
 .spec div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
 .spec span{color:var(--muted)}.spec b{font-weight:600}
@@ -337,8 +339,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
 
 /* 响应式 */
 @media (max-width:1080px){
-  .cad{grid-template-columns:250px 1fr}
-  .spec{padding:8px 18px}.spec .files{gap:6px;flex-wrap:nowrap}.spec .chip{font-size:12px;padding:2px 7px}
+  .spec{padding:4px 18px;font-size:14.5px}.spec div{padding:5px 0}.spec .opt{display:none}.spec .files{gap:6px}.spec .chip{font-size:12px;padding:2px 7px}
   .nav{display:none}
   .menu-btn{display:block}
   .top-cta{display:none}
@@ -357,12 +358,13 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
   .ring.a{width:380px;height:360px}.ring.b{width:420px;height:330px}
   .note.n1{top:10px}.note.n2{top:210px}
   .sec{padding:80px 0}
-  .app{grid-template-columns:minmax(0,1fr);height:696px}
+  .app{grid-template-columns:minmax(0,1fr);height:724px}
   .side{display:none}
   .stack{max-width:660px}
   .rules{grid-template-columns:1fr 1fr}
   .team{padding:24px}
 }
+@media (min-width:901px) and (max-width:980px),(min-width:561px) and (max-width:760px){.spec .files{display:none}}
 @media (max-width:560px){
   h1{font-size:29px;letter-spacing:-.03em}
   .ready{gap:12px 18px;font-size:13px}
@@ -375,8 +377,9 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
   .cf{padding:11px 14px}.cf em{display:none}.pill{flex:1;text-align:center;font-size:14.5px;padding:8px 10px}
   .approve .pill{flex:none}
   .two{gap:10px;padding:12px 14px}.two figcaption{padding:6px 10px;font-size:12.5px}.two figcaption b{display:block}
-  .cad{grid-template-columns:1fr}.cad .dw{border-right:0;border-bottom:1px solid var(--line);padding:2px 62px}
-  .spec{padding:4px 14px 8px;font-size:13.5px}.spec div{padding:4px 0}.spec .files{padding-top:8px;gap:6px;flex-wrap:wrap}.spec .chip{font-size:12px;padding:2px 7px}
+  .cad{grid-template-columns:1fr}.cad .dw{border-right:0;border-bottom:1px solid var(--line)}
+  .cad img{height:auto;aspect-ratio:2.2}
+  .spec{padding:4px 14px 8px;font-size:13.5px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.spec .opt{display:flex}.spec .files{grid-column:1/-1}.spec div{padding:4px 0}.spec .files{padding-top:8px;gap:6px;flex-wrap:wrap}.spec .chip{font-size:12px;padding:2px 7px}
   .ask{margin:12px 16px 16px;height:50px;font-size:15px;padding:0 7px 0 16px}
   .stage{height:420px}
   .orb-move{--d:300px}
@@ -398,6 +401,9 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
   .cta-row .btn{flex:1;justify-content:center}
   .fbot a{margin:0 18px 0 0}
 }
+@media (min-width:561px) and (max-width:640px){.li{gap:12px;padding:10px 16px;font-size:14px}}
+@media (min-width:1081px) and (max-width:1190px){.spec{padding:4px 18px;font-size:14.5px}.spec div{padding:5px 0}.spec .opt{display:none}}
+@media (min-width:431px) and (max-width:560px){.cad{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}.cad .dw{border-bottom:0;border-right:1px solid var(--line)}.cad img{height:100%;aspect-ratio:auto}.spec{display:flex;padding:4px 12px}.spec .opt,.spec .files{display:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
@@ -939,21 +945,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
 
   // 演示窗
   function li(b, t, tag){ return '<div class="li"><b>' + b + '</b><span>' + t + '</span><i class="chip">' + tag + '</i></div>'; }
-  var CUP = '<path d="M-13 -34h26v9h-26z" fill="#201A16"/><rect x="-16" y="-25" width="32" height="66" rx="6" fill="url(#cupg)" stroke="#A9A296"/>';
-  function thumb(kind){
-    var a = kind === 'A';
-    return '<svg viewBox="0 0 320 150" aria-hidden="true"><defs><linearGradient id="cupg"><stop offset="0" stop-color="#C9C4BB"/><stop offset=".35" stop-color="#FAF9F6"/><stop offset="1" stop-color="#B5AEA2"/></linearGradient></defs>' +
-      '<rect width="320" height="150" fill="' + (a ? '#FBEBD0' : '#F1EFEA') + '"/><rect width="320" height="16" fill="#fff"/><circle cx="12" cy="8" r="3" fill="#E6A23C"/><path d="M240 8h18M266 8h18M292 8h18" stroke="#CFC8BB" stroke-width="3" stroke-linecap="round"/>' +
-      (a ? '<g transform="translate(250 84) scale(1.25)">' + CUP + '</g><text x="22" y="62" font-size="21" font-weight="700" fill="#201A16">早上的热水，</text><text x="22" y="88" font-size="21" font-weight="700" fill="#201A16">晚上还是热的</text>'
-         : '<g transform="translate(66 84) scale(1.25)">' + CUP + '</g><text x="124" y="62" font-size="21" font-weight="700" fill="#201A16">一整块不锈钢，</text><text x="124" y="88" font-size="21" font-weight="700" fill="#201A16">磨出来的手感</text>') +
-      '<rect x="' + (a ? 22 : 124) + '" y="106" width="62" height="20" rx="4" fill="#201A16"/><text x="' + (a ? 53 : 155) + '" y="120" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">索取报价</text></svg>';
-  }
-  var DRAW = '<svg viewBox="0 0 300 190" aria-hidden="true"><defs><pattern id="gd" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#EDE9E1" stroke-width=".7"/></pattern></defs><rect width="300" height="190" fill="url(#gd)"/>' +
-    '<rect x="50" y="18" width="180" height="120" rx="5" fill="#fff" stroke="#201A16" stroke-width="1.8"/>' +
-    [[72,40],[208,40],[72,116],[208,116]].map(function(c){ return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="9" fill="#FBEBD0" stroke="#201A16" stroke-width="1.5"/><path d="M' + (c[0]-14) + ' ' + c[1] + 'h28M' + c[0] + ' ' + (c[1]-14) + 'v28" stroke="#9A6414" stroke-width=".7" stroke-dasharray="5 2 1 2"/>'; }).join('') +
-    '<g stroke="#9A6414" stroke-width=".9" fill="none"><path d="M50 144v22M230 144v22M50 160h180M56 157l-6 3 6 3M224 157l6 3-6 3M44 18H22M44 138H22M28 18v120M25 24l3-6 3 6M25 132l3 6 3-6M215 34l22-14h12"/></g>' +
-    '<rect x="262" y="18" width="9" height="120" fill="#fff" stroke="#201A16" stroke-width="1.5"/>' +
-    '<g font-size="12" font-weight="600" fill="#201A16" text-anchor="middle"><text x="140" y="178">60</text><text x="14" y="82">40</text><text x="266" y="155">厚 3</text><text x="247" y="13">4×M6</text></g></svg>';
+  function pic(f, w, h, alt){ return '<img src="assets/demo/' + f + '.webp" width="' + w + '" height="' + h + '" alt="' + alt + '">'; }
   var SC = [
     {k:'mail', t:'10:47', sub:'12 封开发信等你确认',
      u:'帮我找德国做户外家具的进口商，写一封开发信。',
@@ -964,23 +956,26 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 3
      u:'给我们的不锈钢保温杯做一版产品展示页。',
      b:'按你给的产品资料做了两版：<br>一版突出保温时长，一版突出材质和工艺。',
      c:{h:'产品页做好了两版', k:'需要你决定', pills:['上线 A 版','上线 B 版'], note:'哪一版上线，由你决定',
-        body:'<div class="two"><figure>' + thumb('A') + '<figcaption><b>A 版</b>突出保温时长</figcaption></figure><figure>' + thumb('B') + '<figcaption><b>B 版</b>突出材质和工艺</figcaption></figure></div>'}},
+        body:'<div class="two"><figure>' + pic('bottle-a', 1200, 675, '保温杯产品页 A 版：晨光里的橄榄绿保温杯') + '<figcaption><b>A 版</b>突出保温时长</figcaption></figure><figure>' + pic('bottle-b', 1200, 675, '保温杯产品页 B 版：暗调影棚里的拉丝不锈钢保温杯') + '<figcaption><b>B 版</b>突出材质和工艺</figcaption></figure></div>'}},
     {k:'pa', t:'周一', sub:'周五 14:50 提醒你',
      u:'提醒我周五下午 3 点给王总回电话，顺便带上报价单。',
      b:'好的，已经记下。<br>周五 14:50 提醒你，报价单会附在提醒里。',
      c:{h:'周五的安排', k:'已加入待办', pills:['知道了','改时间'], note:'到点提醒，不用你记',
         body:li('14:50','提醒你准备回电话','提醒') + li('15:00','给王总回电话','待办') + li('附件','报价单，打开提醒就能看到','文件')}},
     {k:'me', t:'周一', sub:'图纸等工程师复核',
-     u:'做一个 60×40 的铝合金安装支架，厚 3 毫米，四个角各打一个 M6 孔。',
-     b:'3D 图、工程图和 BOM 已经出好。<br>需要修改时，说明修改之处即可。',
-     c:{h:'安装支架', k:'发加工前请复核', pills:['送去复核','改一改'], note:'由你的工程师复核后再加工',
-        body:'<div class="cad"><div class="dw">' + DRAW + '</div><div class="spec"><div><span>材料</span><b>铝合金</b></div><div><span>尺寸</span><b>60×40×3 毫米</b></div><div><span>孔</span><b>4 个 M6</b></div><div class="files"><i class="chip">支架.step</i><i class="chip">工程图.pdf</i><i class="chip">BOM.xlsx</i></div></div></div>'}}
+     u:'做一个减速比 4:1 的行星减速器，外径 78 毫米，出爆炸图和 BOM。',
+     b:'模型和爆炸图已经出好，齿轮啮合处没有干涉。<br>需要修改时，说明修改之处即可。',
+     c:{h:'行星减速器', k:'发加工前请复核', pills:['送去复核','改一改'], note:'由你的工程师复核后再加工',
+        body:'<div class="cad"><div class="dw">' + pic('gearbox', 1200, 694, '行星减速器爆炸图：壳体、轴承、行星轮、内齿圈、太阳轮、端盖和螺丝') + '</div><div class="spec"><div><span>减速比</span><b>4 : 1</b></div><div><span>外径</span><b>78 毫米</b></div><div class="opt"><span>模数</span><b>1</b></div><div><span>齿数</span><b>18 / 18 / 54</b></div><div class="files"><i class="chip">装配体.step</i><i class="chip">爆炸图.pdf</i><i class="chip">BOM.xlsx</i></div></div></div>'}}
   ];
   var convs = document.getElementById('convs'), msgs = document.getElementById('msgs'), title = document.getElementById('mTitle'), askT = document.getElementById('askT');
   convs.innerHTML = SC.map(function(s, i){
     return '<button class="conv" data-i="' + i + '"><span class="av"><i data-bot="' + s.k + '"></i></span><span><b>' + BOTS[s.k].n + '</b><small>' + s.sub + '</small></span><time>' + s.t + '</time></button>';
   }).join('');
   scan(convs);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es, o){
+    if (es[0].isIntersecting){ o.disconnect(); ['bottle-a','bottle-b','gearbox'].forEach(function(f){ new Image().src = 'assets/demo/' + f + '.webp'; }); }
+  }, {rootMargin:'800px'}).observe(document.querySelector('.app'));
   function botAv(k){ return '<span class="who"><i data-bot="' + k + '"></i></span>'; }
   function cardHtml(c){
     return '<div class="card"><div class="ch">' + c.h + '<span class="k">' + c.k + '</span></div>' + c.body +
