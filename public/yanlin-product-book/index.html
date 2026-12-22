@@ -30,6 +30,8 @@ footer{background:var(--ink);color:#fff;padding:56px max(24px,calc((100vw - 1200
 table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--ln);padding:12px 0}td{border:0;padding:4px 0}td:not(:first-child):before{content:attr(data-l);display:block;font-size:12px;color:var(--mu)}td:first-child{font-weight:700}.kv{grid-template-columns:1fr;gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.btn{display:none}.wrap{display:block}section{break-inside:avoid}}
+.who{display:flex;flex-wrap:wrap;gap:12px 22px}.who .nm{font-weight:500}
+td:first-child{white-space:nowrap;padding-right:24px}@media(max-width:900px){td:first-child{white-space:normal}}
 </style></head><body><div id="lock"><form><h1>内部审阅</h1><p>请输入访问密码。</p><label for="pw">密码</label><input id="pw" type="password" autocomplete="current-password" required><button>打开</button><p id="er" role="alert"></p></form></div>
 <script>
 const $=i=>document.getElementById(i),b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
