@@ -9,8 +9,8 @@ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2
 const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(d.s),iterations:d.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
 const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(d.i)},a,b(d.c)));
 try{sessionStorage.setItem('k',pw)}catch(e){}
-const r=document.createElement('div');r.innerHTML=t;$('lock').replaceWith(r)}
+const r=document.createElement('div');r.innerHTML=t;$('lock').replaceWith(r);const h=location.hash;if(h.length>1&&!h.startsWith('#k='))document.querySelector(h)?.scrollIntoView();else scrollTo(0,0)}
 document.querySelector('form').onsubmit=async e=>{e.preventDefault();$('er').textContent='正在打开…';try{await op($('pw').value.trim())}catch(x){$('er').textContent=x.name==='OperationError'?'密码不对，请重新输入。':'没有打开，请检查网络后重试。'}};
-(async()=>{let k=location.hash.startsWith('#k=')?decodeURIComponent(location.hash.slice(3)):'';if(k)history.replaceState(null,'',location.pathname);else try{k=sessionStorage.getItem('k')||''}catch(e){}if(k)try{await op(k)}catch(e){$('er').textContent='密码不对，请重新输入。'}})()
+(async()=>{const h0=location.hash;let k=location.hash.startsWith('#k=')?decodeURIComponent(location.hash.slice(3)):'';if(k)history.replaceState(null,'',location.pathname);else try{k=sessionStorage.getItem('k')||''}catch(e){}if(k)try{await op(k)}catch(e){$('er').textContent='密码不对，请重新输入。'}})()
 </script>
-</body></html>
+<script>document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'}catch(x){b.textContent='请手动选中复制'}setTimeout(()=>b.textContent=t,1800)})</script></body></html>
