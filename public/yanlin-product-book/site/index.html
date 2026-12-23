@@ -9,23 +9,35 @@ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2
 const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(d.s),iterations:d.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
 const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(d.i)},a,b(d.c)));
 try{sessionStorage.setItem('k',pw)}catch(e){}
-const r=document.createElement('div');r.innerHTML=t;$('lock').replaceWith(r);window.initDemo&&initDemo();const h=location.hash;if(h.length>1&&!h.startsWith('#k='))document.querySelector(h)?.scrollIntoView();else scrollTo(0,0)}
+const r=document.createElement('div');r.innerHTML=t;$('lock').replaceWith(r);window.initDemo&&(initDemo(),initCrew());const h=location.hash;if(h.length>1&&!h.startsWith('#k='))document.querySelector(h)?.scrollIntoView();else scrollTo(0,0)}
 document.querySelector('form').onsubmit=async e=>{e.preventDefault();$('er').textContent='正在打开…';try{await op($('pw').value.trim())}catch(x){$('er').textContent=x.name==='OperationError'?'密码不对，请重新输入。':'没有打开，请检查网络后重试。'}};
 (async()=>{const h0=location.hash;let k=location.hash.startsWith('#k=')?decodeURIComponent(location.hash.slice(3)):'';if(k)history.replaceState(null,'',location.pathname);else try{k=sessionStorage.getItem('k')||''}catch(e){}if(k)try{await op(k)}catch(e){$('er').textContent='密码不对，请重新输入。'}})()
 </script>
 <script>function initDemo(){const w=document.querySelector('.win');if(!w||w.dataset.on)return;w.dataset.on=1;
-const box=w.querySelector('.cs'),inp=w.querySelector('.in span'),pb=w.querySelector('.pp'),card=w.querySelector('.ok'),S=[...box.querySelectorAll('[data-s]')],ph=inp.textContent;
+const box=w.querySelector('.cs'),inp=w.querySelector('.in span'),pb=document.querySelector('.pp'),card=w.querySelector('.ok'),S=[...box.querySelectorAll('[data-s]')],ph=inp.textContent;
 let run=true,vis=true;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const end=()=>box.scrollTo({top:box.scrollHeight,behavior:'smooth'});
 const wait=ms=>new Promise(r=>{let t=0;const f=()=>{if(run&&vis&&!document.hidden)t+=50;t>=ms?r():setTimeout(f,50)};f()});
 const lab=()=>{pb.textContent=run?'暂停':'播放'};pb.onclick=()=>{run=!run;lab();if(run&&!going)loop()};let going=false;
 async function loop(){going=true;for(;;){S.forEach(e=>e.hidden=true);if(card)card.classList.remove('done');box.scrollTop=0;await wait(500);
 for(const e of S){const k=e.dataset.s;
-if(k==='me'){await wait(900);const t=e.textContent.trim();inp.classList.add('ty');for(let i=1;i<=t.length;i++){inp.textContent=t.slice(0,i);await wait(90)}await wait(450);inp.textContent=ph;inp.classList.remove('ty');e.hidden=false;if(e.dataset.pick&&card)card.classList.add('done')}
+if(k==='me'){await wait(900);const t=e.textContent.trim();inp.classList.add('ty');inp.parentNode.classList.add('go');for(let i=1;i<=t.length;i++){inp.textContent=t.slice(0,i);await wait(90)}await wait(450);inp.textContent=ph;inp.classList.remove('ty');inp.parentNode.classList.remove('go');e.hidden=false;if(e.dataset.pick&&card)card.classList.add('done')}
 else if(k==='bot'){const d=e.cloneNode(true);d.hidden=false;d.querySelector('p').innerHTML='<i class="dt"><b></b><b></b><b></b></i>';e.before(d);end();await wait(+e.dataset.w||1300);d.remove();e.hidden=false}
 else{await wait(500);e.hidden=false}
 end();await wait(k==='bot'?700+e.textContent.length*26:700)}
 await wait(4500)}}
 if(still){run=false;lab();end();return}
 new IntersectionObserver(x=>vis=x[0].isIntersecting).observe(w);lab();loop()}
-</script><script>if(!document.getElementById("lock"))initDemo();</script><script>document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'}catch(x){b.textContent='请手动选中复制'}setTimeout(()=>b.textContent=t,1800)})</script></body></html>
+function initCrew(){const r=document.querySelector('.row');if(!r||r.dataset.on)return;r.dataset.on=1;const F=[...r.children];
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+F.forEach(f=>f.style.opacity=0);let vis=false,met=false;const rnd=(a,b)=>a+Math.random()*(b-a),nap=ms=>new Promise(s=>setTimeout(s,ms));
+const E={easing:'cubic-bezier(.34,1.4,.5,1)'};
+const A={tilt:b=>{const d=rnd(5,9)*(Math.random()<.5?-1:1);return b.animate([{transform:'none'},{transform:`rotate(${d}deg)`,offset:.25,...E},{transform:`rotate(${d}deg)`,offset:.7},{transform:'none'}],{duration:rnd(1300,2100),easing:'ease-in-out'})},
+hop:b=>b.animate([{transform:'none'},{transform:'scale(1.07,.9)',offset:.18},{transform:'translateY(-26px) scale(.96,1.05)',offset:.48},{transform:'scale(1.06,.92)',offset:.78},{transform:'none'}],{duration:680,easing:'ease-out'}),
+nod:b=>b.animate([{transform:'none'},{transform:'scale(1.03,.95)'},{transform:'none'},{transform:'scale(1.03,.95)'},{transform:'none'}],{duration:760,easing:'ease-in-out'}),
+peek:b=>{const x=rnd(7,12)*(Math.random()<.5?-1:1);return b.animate([{transform:'none'},{transform:`translateX(${x}px) rotate(${x/3}deg)`,offset:.3},{transform:`translateX(${x}px) rotate(${x/3}deg)`,offset:.7},{transform:'none'}],{duration:1700,easing:'ease-in-out'})}};
+const wink=async f=>{const c=f.querySelector('.z');if(!c)return;c.style.opacity=1;await nap(130);c.style.opacity=0};
+const live=async f=>{const b=f.firstElementChild,K=['tilt','tilt','hop','nod','peek'];for(;;){await nap(rnd(500,2400));if(!vis||document.hidden)continue;if(Math.random()<.45){await wink(f);if(Math.random()<.3){await nap(140);await wink(f)}}else await A[K[Math.floor(Math.random()*K.length)]](b).finished.catch(()=>{})}};
+F.forEach(f=>{const hi=()=>{A.hop(f.firstElementChild);wink(f)};f.addEventListener('pointerenter',hi);f.addEventListener('click',hi)});
+new IntersectionObserver(x=>{vis=x[0].isIntersecting;if(vis&&!met){met=true;F.forEach((f,i)=>{setTimeout(()=>{f.style.opacity='';f.animate([{opacity:0,transform:'translateY(30px) scale(.6)'},{opacity:1,transform:'translateY(-8px) scale(1.05)',offset:.65},{opacity:1,transform:'none'}],{duration:520,easing:'ease-out'});live(f)},i*110)})}},{threshold:.25}).observe(r)}
+</script><script>if(!document.getElementById("lock")){initDemo();initCrew()}</script><script>document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'}catch(x){b.textContent='请手动选中复制'}setTimeout(()=>b.textContent=t,1800)})</script></body></html>
