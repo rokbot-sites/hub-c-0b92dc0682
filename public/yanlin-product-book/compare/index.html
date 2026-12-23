@@ -9,8 +9,16 @@ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2
 const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(d.s),iterations:d.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
 const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(d.i)},a,b(d.c)));
 try{sessionStorage.setItem('k',pw)}catch(e){}
-const r=document.createElement('div');r.innerHTML=t;$('lock').replaceWith(r);const h=location.hash;if(h.length>1&&!h.startsWith('#k='))document.querySelector(h)?.scrollIntoView();else scrollTo(0,0)}
+const r=document.createElement('div');r.innerHTML=t;$('lock').replaceWith(r);window.initFb&&initFb();const h=location.hash;if(h.length>1&&!h.startsWith('#k='))document.querySelector(h)?.scrollIntoView();else scrollTo(0,0)}
 document.querySelector('form').onsubmit=async e=>{e.preventDefault();$('er').textContent='正在打开…';try{await op($('pw').value.trim())}catch(x){$('er').textContent=x.name==='OperationError'?'密码不对，请重新输入。':'没有打开，请检查网络后重试。'}};
 (async()=>{const h0=location.hash;let k=location.hash.startsWith('#k=')?decodeURIComponent(location.hash.slice(3)):'';if(k)history.replaceState(null,'',location.pathname);else try{k=sessionStorage.getItem('k')||''}catch(e){}if(k)try{await op(k)}catch(e){$('er').textContent='密码不对，请重新输入。'}})()
 </script>
-<script>document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'}catch(x){b.textContent='请手动选中复制'}setTimeout(()=>b.textContent=t,1800)})</script></body></html>
+<script>document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'}catch(x){b.textContent='请手动选中复制'}setTimeout(()=>b.textContent=t,1800)})</script><script>
+function initFb(){const K='fb1',$=i=>document.getElementById(i);let D={},ok=true;try{D=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){ok=false}
+const F=[...document.querySelectorAll('.fb')],full=d=>d&&(d.v||(d.t||'').trim()),fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){ok=false}$('fn').textContent='已填 '+F.filter(f=>full(D[f.dataset.k])).length+' / '+F.length+' 条'+(ok?'，自动保存':'，这个浏览器不能保存，离开前请先复制')};
+F.forEach(f=>{const k=f.dataset.k,t=f.querySelector('textarea'),B=[...f.querySelectorAll('button')],d=()=>D[k]=D[k]||{},show=()=>B.forEach(b=>b.setAttribute('aria-pressed',(D[k]||{}).v===b.dataset.v));
+t.value=(D[k]||{}).t||'';show();if(t.value)fit(t);t.oninput=()=>{d().t=t.value;fit(t);save()};B.forEach(b=>b.onclick=()=>{const x=d();x.v=x.v===b.dataset.v?'':b.dataset.v;show();save()})});save();
+$('fc').onclick=async()=>{const L=F.filter(f=>full(D[f.dataset.k])).map(f=>{const x=D[f.dataset.k];return f.dataset.k+'｜'+f.dataset.t+'\n  '+[x.v,(x.t||'').trim()].filter(Boolean).join('：')});const b=$('fc');if(!L.length){b.textContent='还没有填写';setTimeout(()=>b.textContent='复制全部意见',1800);return}
+const s='我的意见（'+L.length+' 条）\n\n'+L.join('\n');try{await navigator.clipboard.writeText(s);b.textContent='已复制，发给我就行';setTimeout(()=>b.textContent='复制全部意见',2500)}catch(e){$('ft').value=s;$('fd').showModal();$('ft').select()}}}
+</script></body></html>
