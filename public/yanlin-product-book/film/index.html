@@ -14,7 +14,7 @@ document.querySelector('form').onsubmit=async e=>{e.preventDefault();$('er').tex
 (async()=>{const h0=location.hash;let k=location.hash.startsWith('#k=')?decodeURIComponent(location.hash.slice(3)):'';if(k)history.replaceState(null,'',location.pathname);else try{k=sessionStorage.getItem('k')||''}catch(e){}if(k)try{await op(k)}catch(e){$('er').textContent='密码不对，请重新输入。'}})()
 </script>
 <script>document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'}catch(x){b.textContent='请手动选中复制'}setTimeout(()=>b.textContent=t,1800)})</script><script>
-function initFb(){const K='fb-film-01',$=i=>document.getElementById(i);let D={},ok=true;try{D=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){ok=false}
+function initFb(){const K='fb-film-03',$=i=>document.getElementById(i);let D={},ok=true;try{D=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){ok=false}
 const F=[...document.querySelectorAll('.fb')],full=d=>d&&(d.v||(d.t||'').trim()),fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){ok=false}$('fn').textContent='已填 '+F.filter(f=>full(D[f.dataset.k])).length+' / '+F.length+' 条'+(ok?'，自动保存':'，这个浏览器不能保存，离开前请先复制')};
 F.forEach(f=>{const k=f.dataset.k,t=f.querySelector('textarea'),B=[...f.querySelectorAll('button')],d=()=>D[k]=D[k]||{},show=()=>B.forEach(b=>b.setAttribute('aria-pressed',(D[k]||{}).v===b.dataset.v));
