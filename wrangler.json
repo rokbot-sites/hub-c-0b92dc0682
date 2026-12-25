@@ -9,7 +9,8 @@
     "run_worker_first": true
   },
   "vars": {
-    "BASE_DOMAIN": "accrepo.com"
+    "BASE_DOMAIN": "accrepo.com",
+    "HUB_HOST": "hub-c-0b92dc0682.accrepo.com"
   },
   "routes": [
     {
